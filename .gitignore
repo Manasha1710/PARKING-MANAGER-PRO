@@ -1,0 +1,23 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Streamlit and local runtime artifacts
+.streamlit/
+
+# Generated outputs
+charts/
+parking_charts/
+*.csv
+*.log
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/

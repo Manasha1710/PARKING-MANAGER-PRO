@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Parking Manager - Professional Platform{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #dc2626;
+            --success: #059669;
+            --warning: #f59e0b;
+            --info: #0ea5e9;
+            --light: #f3f4f6;
+            --dark: #1f2937;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg custom-navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="fas fa-parking"></i> Parking Manager Pro
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/" title="Upload Data">
+                            <i class="fas fa-cloud-upload-alt"></i> Upload
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <span class="nav-link text-muted">
+                            <i class="fas fa-info-circle"></i> v1.0
+                        </span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Footer -->
+    <footer class="custom-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h6 class="fw-bold mb-2">About</h6>
+                    <p class="text-muted small">Professional parking management and data analysis platform powered by advanced machine learning.</p>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="fw-bold mb-2">Features</h6>
+                    <ul class="list-unstyled text-muted small">
+                        <li>📊 Advanced Data Analysis</li>
+                        <li>🔧 Smart Preprocessing</li>
+                        <li>📈 Rich Visualizations</li>
+                        <li>💾 Secure Data Export</li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="fw-bold mb-2">Support</h6>
+                    <p class="text-muted small">
+                        <i class="fas fa-envelope"></i> support@parkingmanager.com<br>
+                        <i class="fas fa-phone"></i> +1-800-PARKING<br>
+                        <i class="fas fa-globe"></i> www.parkingmanager.com
+                    </p>
+                </div>
+            </div>
+            <hr class="my-3">
+            <div class="text-center text-muted small">
+                <p>&copy; 2026 Parking Manager Pro. All rights reserved. | Enterprise Solution v1.0</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
